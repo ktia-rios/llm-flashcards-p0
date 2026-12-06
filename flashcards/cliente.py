@@ -20,6 +20,12 @@ def chamar_llm(config: Config, payload: dict) -> dict:
     try:
         # A verificação do certificado HTTPS fica ligada (padrão do requests).
         resposta = requests.post(endpoint, json=payload, headers=montar_cabecalhos(config), timeout=config.timeout)
+    except requests.exceptions.SSLError:
+        # Precisa vir antes de ConnectionError, que é a classe-mãe de SSLError.
+        raise FalhaComunicacao(
+            f"Não foi possível validar o certificado HTTPS de {config.base_url}. "
+            "Confira se o endereço está correto. A verificação de segurança não é desligada pelo programa."
+        )
     except requests.exceptions.ConnectionError:
         raise LLMIndisponivel(
             f"Não foi possível conectar à LLM em {config.base_url}.\n"
