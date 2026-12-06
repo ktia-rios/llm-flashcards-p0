@@ -48,3 +48,49 @@ def test_credencial_nao_aparece_na_representacao():
     config = carregar_config({**BASE, "LLM_API_KEY": "segredo-123"})
     assert "segredo-123" not in repr(config)
     assert "segredo-123" not in str(config)
+
+
+# --- Parâmetros de geração e prompt (nível Avançado) ----------------------
+
+def test_parametros_de_geracao_padrao():
+    config = carregar_config(BASE)
+    assert config.temperatura == 0.2
+    assert config.max_tokens == 4096
+    assert "flashcards" in config.prompt_sistema
+
+
+def test_parametros_de_geracao_configurados():
+    config = carregar_config({**BASE, "LLM_TEMPERATURE": "0,7", "LLM_MAX_TOKENS": "500"})
+    assert config.temperatura == 0.7
+    assert config.max_tokens == 500
+
+
+@pytest.mark.parametrize("valor", ["quente", "-0.1", "2.5"])
+def test_temperatura_invalida(valor):
+    with pytest.raises(ConfiguracaoInvalida, match="LLM_TEMPERATURE"):
+        carregar_config({**BASE, "LLM_TEMPERATURE": valor})
+
+
+@pytest.mark.parametrize("valor", ["muitos", "0"])
+def test_max_tokens_invalido(valor):
+    with pytest.raises(ConfiguracaoInvalida, match="LLM_MAX_TOKENS"):
+        carregar_config({**BASE, "LLM_MAX_TOKENS": valor})
+
+
+def test_prompt_de_arquivo_personalizado(tmp_path):
+    arquivo = tmp_path / "resumo.txt"
+    arquivo.write_text("Gere apenas 3 flashcards.", encoding="utf-8")
+    config = carregar_config({**BASE, "LLM_PROMPT_ARQUIVO": str(arquivo)})
+    assert config.prompt_sistema == "Gere apenas 3 flashcards."
+
+
+def test_prompt_inexistente(tmp_path):
+    with pytest.raises(ConfiguracaoInvalida, match="LLM_PROMPT_ARQUIVO"):
+        carregar_config({**BASE, "LLM_PROMPT_ARQUIVO": str(tmp_path / "nao-existe.txt")})
+
+
+def test_prompt_vazio(tmp_path):
+    arquivo = tmp_path / "vazio.txt"
+    arquivo.write_text("  \n", encoding="utf-8")
+    with pytest.raises(ConfiguracaoInvalida, match="vazio"):
+        carregar_config({**BASE, "LLM_PROMPT_ARQUIVO": str(arquivo)})

@@ -1,5 +1,7 @@
 """Chamada HTTP ao LLM e tradução das falhas para erros compreensíveis."""
 
+import time
+
 import requests
 
 from flashcards.config import Config
@@ -11,12 +13,16 @@ from flashcards.erros import (
     RespostaInvalida,
     TempoEsgotado,
 )
+from flashcards.registro import LOGGER, servidor_seguro
 from flashcards.requisicao import montar_cabecalhos
 
 
 def chamar_llm(config: Config, payload: dict) -> dict:
     """Envia o payload ao endpoint /api/generate e devolve o JSON da resposta."""
     endpoint = f"{config.base_url}/api/generate"
+    LOGGER.info("chamada_llm inicio servidor=%s modelo=%s timeout=%ss",
+                servidor_seguro(config.base_url), config.modelo, config.timeout)
+    inicio = time.perf_counter()
     try:
         # A verificação do certificado HTTPS fica ligada (padrão do requests).
         resposta = requests.post(endpoint, json=payload, headers=montar_cabecalhos(config), timeout=config.timeout)
@@ -41,6 +47,7 @@ def chamar_llm(config: Config, payload: dict) -> dict:
         raise FalhaComunicacao(f"Falha de comunicação com a LLM ({type(erro).__name__}). Tente novamente.")
 
     status = resposta.status_code
+    LOGGER.info("chamada_llm fim status=%s duracao=%.2fs", status, time.perf_counter() - inicio)
     if status in (401, 403):
         raise CredencialInvalida(
             f"O servidor recusou a credencial (HTTP {status}). Confira o valor de LLM_API_KEY no arquivo .env."

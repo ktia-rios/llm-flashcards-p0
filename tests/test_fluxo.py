@@ -21,7 +21,8 @@ from flashcards.erros import (
 from flashcards.requisicao import montar_cabecalhos, montar_payload
 from flashcards.resposta import extrair_flashcards
 
-CONFIG = Config(base_url="http://localhost:11434", modelo="qwen3:4b", timeout=5)
+CONFIG = Config(base_url="http://localhost:11434", modelo="qwen3:4b", timeout=5,
+                temperatura=0.4, max_tokens=300, prompt_sistema="Crie flashcards.")
 CONFIG_COM_CHAVE = Config(base_url="http://localhost:11434", modelo="qwen3:4b", timeout=5, api_key="segredo-123")
 
 
@@ -70,7 +71,9 @@ def test_payload_contem_modelo_e_transcricao():
     payload = montar_payload(CONFIG, "O TCP é orientado à conexão.")
     assert payload["model"] == "qwen3:4b"
     assert payload["stream"] is False
+    assert payload["prompt"].startswith("Crie flashcards.")
     assert "O TCP é orientado à conexão." in payload["prompt"]
+    assert payload["options"] == {"temperature": 0.4, "num_predict": 300}
 
 
 def test_cabecalho_sem_credencial():
