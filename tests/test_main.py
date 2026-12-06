@@ -8,7 +8,8 @@ from flashcards import cliente
 
 def preparar(monkeypatch, env, entrada="O TCP é orientado à conexão."):
     monkeypatch.setattr(main, "load_dotenv", lambda: None)  # ignora o .env real da máquina
-    for nome in ["LLM_BASE_URL", "LLM_MODEL", "LLM_TIMEOUT", "LLM_API_KEY", "LLM_REQUIRE_API_KEY"]:
+    for nome in ["LLM_BASE_URL", "LLM_MODEL", "LLM_TIMEOUT", "LLM_API_KEY", "LLM_REQUIRE_API_KEY",
+                 "LLM_TEMPERATURE", "LLM_MAX_TOKENS", "LLM_PROMPT_ARQUIVO"]:
         monkeypatch.delenv(nome, raising=False)
     for nome, valor in env.items():
         monkeypatch.setenv(nome, valor)
