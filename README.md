@@ -86,9 +86,7 @@ python3 main.py
 
 ### 6. Exemplo de saída
 
-Saída esperada com `transcricao_exemplo.txt` (aula sobre a camada de transporte):
-
-<!-- TODO: substituir pelo resultado real da primeira execução com o Ollama local -->
+Saída real obtida com `transcricao_exemplo.txt` (aula sobre a camada de transporte), usando o Ollama local com `qwen3:4b`:
 
 ```text
 === Gerador de Flashcards de Estudo (Nível Básico) ===
@@ -99,21 +97,29 @@ Processando transcrição com a LLM... Por favor, aguarde.
 
 === Flashcards Gerados ===
 
-### Flashcard 1
-**Frente:** Qual é a função da camada de transporte no modelo OSI?
-**Verso:** Transportar dados de forma confiável entre dois hosts na rede.
+**Frente**
+Qual é a principal função da camada de transporte no modelo OSI?
 
-### Flashcard 2
-**Frente:** Quais são os dois principais protocolos da camada de transporte?
-**Verso:** TCP e UDP.
+**Verso**
+Transportar dados de forma confiável entre dois hosts na rede.
 
-### Flashcard 3
-**Frente:** O que significa dizer que o TCP é orientado à conexão?
-**Verso:** Ele estabelece uma sessão antes de enviar os dados, garante a entrega na ordem correta e faz controle de erros.
+**Frente**
+Quais são os dois principais protocolos utilizados na camada de transporte do modelo OSI?
 
-### Flashcard 4
-**Frente:** Por que o UDP é indicado para streaming e jogos online?
-**Verso:** Por não ser orientado à conexão, envia pacotes sem garantia de entrega ou ordem e é muito mais rápido.
+**Verso**
+TCP e UDP.
+
+**Frente**
+Como o TCP garante a entrega confiável dos dados?
+
+**Verso**
+O TCP estabelece uma conexão antes de enviar os dados, garante a entrega na ordem correta e realiza controle de erros.
+
+**Frente**
+Quais características do UDP o tornam adequado para aplicações em tempo real?
+
+**Verso**
+É um protocolo não orientado à conexão, não garante entrega ou ordem dos pacotes, sendo mais rápido e ideal para transmissões em tempo real, como streaming de vídeo e jogos online.
 ```
 
 > O texto gerado pode variar a cada execução e entre modelos.
@@ -139,4 +145,4 @@ Processando transcrição com a LLM... Por favor, aguarde.
 
 ## 📝 Observação sobre o LLM utilizado
 
-O projeto foi desenvolvido para o servidor institucional da Devel (`qwen3.5:9b-q4_K_M`). Durante o desenvolvimento, a plataforma do laboratório ficou indisponível, então os testes são feitos com o Ollama local usando o `qwen3:4b`, da mesma família de modelos. O código usa a mesma API (`/api/generate`) nos dois casos; para trocar de servidor basta alterar o `.env`.
+O projeto foi desenvolvido para o servidor institucional da Devel (`qwen3.5:9b-q4_K_M`). Durante o desenvolvimento, a plataforma do laboratório ficou indisponível, então os testes foram feitos com o Ollama local usando o `qwen3:4b`, da mesma família de modelos. O código usa a mesma API (`/api/generate`) nos dois casos; para trocar de servidor basta alterar o `.env`.
