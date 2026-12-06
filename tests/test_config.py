@@ -55,7 +55,7 @@ def test_credencial_nao_aparece_na_representacao():
 def test_parametros_de_geracao_padrao():
     config = carregar_config(BASE)
     assert config.temperatura == 0.2
-    assert config.max_tokens == 2048
+    assert config.max_tokens == 4096
     assert "flashcards" in config.prompt_sistema
 
 

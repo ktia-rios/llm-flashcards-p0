@@ -20,7 +20,7 @@ class Config:
     timeout: int
     api_key: str | None = None
     temperatura: float = 0.2
-    max_tokens: int = 2048
+    max_tokens: int = 4096
     prompt_sistema: str = ""
 
     def __repr__(self) -> str:
@@ -102,7 +102,7 @@ def carregar_config(env) -> Config:
     modelo = _obrigatoria(env, "LLM_MODEL")
     timeout = _inteiro_positivo(env, "LLM_TIMEOUT", padrao=300)
     temperatura = _decimal_entre(env, "LLM_TEMPERATURE", padrao=0.2, minimo=0.0, maximo=2.0)
-    max_tokens = _inteiro_positivo(env, "LLM_MAX_TOKENS", padrao=2048)
+    max_tokens = _inteiro_positivo(env, "LLM_MAX_TOKENS", padrao=4096)
     prompt_sistema = _ler_prompt(env)
 
     api_key = (env.get("LLM_API_KEY") or "").strip() or None
